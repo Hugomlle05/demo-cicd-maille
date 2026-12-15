@@ -12,3 +12,7 @@
 - 1er run, `setup-java` : `maven cache is not found`
 - 2e run, `setup-java` : `Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
 - Cause : le 1er run a téléchargé toutes les dépendances Maven puis sauvé `~/.m2/repository` en cache (clé = hash du `pom.xml`) ; le 2e, même `pom.xml`, l'a restauré au lieu de tout retélécharger.
+
+### Étape 7 — `maven.compiler.release` à 25 sur la matrice 21/25
+
+- Prédiction (2026-12-15 11:09) : seule `build (25)` compile encore ; `build (21)` échoue, un JDK 21 ne sait pas produire du bytecode Java 25.
