@@ -5,5 +5,10 @@
 | Run     | Heure            | Durée  | Lien du run |
 | ------- | ---------------- | ------ | ----------- |
 | prévu   | 2026-12-15 11:07 | ~1 min | —           |
-| 1er run |                  |        |             |
-| 2e run  |                  |        |             |
+| 1er run | 2026-12-15 11:07 | 26 s   | https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/49515016810/attempts/1 |
+| 2e run  | 2026-12-15 11:08 | 13 s   | https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/49515016810/attempts/2 |
+
+- Écart au pari : prévu ~1 min, réel 26 s puis 13 s ; j'avais surestimé, le JDK 25 est déjà dans le tool-cache du runner.
+- 1er run, `setup-java` : `maven cache is not found`
+- 2e run, `setup-java` : `Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
+- Cause : le 1er run a téléchargé toutes les dépendances Maven puis sauvé `~/.m2/repository` en cache (clé = hash du `pom.xml`) ; le 2e, même `pom.xml`, l'a restauré au lieu de tout retélécharger.
