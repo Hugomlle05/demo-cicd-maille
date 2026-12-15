@@ -22,3 +22,5 @@
 ### Étape 10 — upload sans fichier, sans `if-no-files-found: error`
 
 - Prédiction (2026-12-15 11:10) : job `build (25)` vert, l'étape d'upload n'affiche qu'un avertissement, et le run ne contient aucun artifact.
+- Ligne de l'étape d'upload (https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/49515681281) : `##[warning]No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
+- Écart : aucun, les deux jobs sont verts et le run a 0 artifact ; sans `if-no-files-found: error`, un jar manquant passerait inaperçu.
