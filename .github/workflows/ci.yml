@@ -37,6 +37,7 @@ jobs:
           name: Tests (JDK ${{ matrix.java }})
           path: target/surefire-reports/*.xml
           reporter: java-junit
+          use-actions-summary: 'false'   # en v3, sinon le rapport ne va que dans le résumé du job, pas en check
 
       - if: matrix.java == '25'
         uses: actions/upload-artifact@v7
