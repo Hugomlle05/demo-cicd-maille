@@ -32,3 +32,10 @@
 - pari (10h41) : ça passe
 - `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80`
 - raté, 75 % : aucun test appelait nextPatch() (0 % dans le rapport)
+
+### Étape 12
+
+- `[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ`
+- run rouge : https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/50023621689
+- == compare les références et pas le contenu des String, donc HEALTH=down passerait jamais et /health dirait jamais DOWN
+- en local pareil, build rouge sur la même règle (juste le message est en français)
