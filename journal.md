@@ -39,3 +39,8 @@
 - run rouge : https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/50023621689
 - == compare les références et pas le contenu des String, donc HEALTH=down passerait jamais et /health dirait jamais DOWN
 - en local pareil, build rouge sur la même règle (juste le message est en français)
+
+### Étape 18
+
+- verdict sur la PR #5 : `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80`
+- zone de fusion : « Some checks were not successful — 2 failing, 2 successful checks », build (21) et build (25) en Required, bouton « Merge pull request » grisé
