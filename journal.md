@@ -81,3 +81,31 @@ build après modif de pom.xml :
 #12 [build 6/6] RUN mvn -B clean package -DskipTests
 #12 DONE 2.6s
 ```
+
+### Étape 7
+
+- pari (17h14) : oui il y aura des couches CACHED, grâce au cache gha
+- c'est ça : pom.xml et go-offline sont CACHED, il récupère juste les couches depuis le cache (~9s au lieu de 25s de go-offline sans cache), seuls COPY src et le package sont refaits
+
+2e run (commit qui touche que App.java) : https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/50098385599
+
+```
+#11 [build 3/6] COPY pom.xml .
+#11 CACHED
+#12 [build 2/6] WORKDIR /app
+#12 CACHED
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 CACHED
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 6.1s
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 7.4s
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 8.0s
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 8.9s
+#14 [build 5/6] COPY src ./src
+#14 DONE 4.1s
+#15 [build 6/6] RUN mvn -B clean package -DskipTests
+#15 DONE 3.7s
+```
