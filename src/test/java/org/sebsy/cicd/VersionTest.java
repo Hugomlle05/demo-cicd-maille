@@ -43,6 +43,20 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("0.0.0 is a valid version")
+  void parse_accepts_zero() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals("0.0.0", version.toString());
+  }
+
+  @Test
+  @DisplayName("the major wins over bigger minor and patch")
+  void compare_major_first() {
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
+  }
+
+  @Test
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
