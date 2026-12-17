@@ -24,3 +24,11 @@
 - pari : job vert avec juste un warning, et pas d'artifact dans le run
 - ligne de l'upload : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
 - c'est ça, tout vert et 0 artifact
+
+## TP 08
+
+### Étape 7
+
+- pari (10h41) : ça passe
+- `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80`
+- raté, 75 % : aucun test appelait nextPatch() (0 % dans le rapport)
