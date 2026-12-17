@@ -44,7 +44,7 @@ public final class App {
     respond(exchange, 200, "{\"status\":\"UP\"}");
   }
 
-  /** The port comes from the environment: the same image runs locally and in production. */
+  /** The port comes from the environment, so the same image runs locally and in production. */
   static int port(String raw) {
     if (raw == null || raw.isBlank()) {
       return DEFAULT_PORT;

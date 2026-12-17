@@ -44,3 +44,68 @@
 
 - verdict sur la PR #5 : `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80`
 - zone de fusion : « Some checks were not successful — 2 failing, 2 successful checks », build (21) et build (25) en Required, bouton « Merge pull request » grisé
+
+## TP 09
+
+### Étape 4
+
+- pari (17h08) : `COPY pom.xml .` sera la 1re instruction plus en CACHED
+- c'est bien ça, et tout ce qui est en dessous est refait aussi, le go-offline a repris 33s
+
+build après modif de App.java :
+
+```
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+#9 [build 3/6] COPY pom.xml .
+#9 CACHED
+#10 [build 4/6] RUN mvn -B dependency:go-offline
+#10 CACHED
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.0s
+#12 [build 6/6] RUN mvn -B clean package -DskipTests
+#12 DONE 3.8s
+```
+
+build après modif de pom.xml :
+
+```
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+#9 [build 3/6] COPY pom.xml .
+#9 DONE 0.0s
+#10 [build 4/6] RUN mvn -B dependency:go-offline
+#10 DONE 33.5s
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.0s
+#12 [build 6/6] RUN mvn -B clean package -DskipTests
+#12 DONE 2.6s
+```
+
+### Étape 7
+
+- pari (17h14) : oui il y aura des couches CACHED, grâce au cache gha
+- c'est ça : pom.xml et go-offline sont CACHED, il récupère juste les couches depuis le cache (~9s au lieu de 25s de go-offline sans cache), seuls COPY src et le package sont refaits
+
+2e run (commit qui touche que App.java) : https://github.com/Hugomlle05/demo-cicd-maille/actions/runs/50098385599
+
+```
+#11 [build 3/6] COPY pom.xml .
+#11 CACHED
+#12 [build 2/6] WORKDIR /app
+#12 CACHED
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 CACHED
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 6.1s
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 7.4s
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 8.0s
+#13 [build 4/6] RUN mvn -B dependency:go-offline
+#13 DONE 8.9s
+#14 [build 5/6] COPY src ./src
+#14 DONE 4.1s
+#15 [build 6/6] RUN mvn -B clean package -DskipTests
+#15 DONE 3.7s
+```
